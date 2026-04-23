@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HuntAdvisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">HuntAdvisor</div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#preview">Preview</a>
+      <a href="#intake">Get started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AI property management for hunters</div>
+        <h1>Your land. A real plan. Not generic advice.</h1>
+        <p>
+          HuntAdvisor turns your property details, maps, stands, food plots, and hunting goals into a polished multi-year property management plan.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#intake">Start intake</a>
+          <a class="btn btn-secondary" href="#preview">See plan preview</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="mini-label">Example deliverables</div>
+        <ul>
+          <li>Property assessment</li>
+          <li>Year 1 priorities</li>
+          <li>3-year roadmap</li>
+          <li>Stand & access strategy</li>
+          <li>Seasonal work calendar</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How it works</h2>
+      <div class="grid three">
+        <article class="card">
+          <div class="step">1</div>
+          <h3>Tell Scout about your land</h3>
+          <p>Answer the intake questions and upload a map, OnX screenshot, or aerial image.</p>
+        </article>
+        <article class="card">
+          <div class="step">2</div>
+          <h3>Scout analyzes the property</h3>
+          <p>Terrain, food, water, pressure, access, and your goals are organized into a property profile.</p>
+        </article>
+        <article class="card">
+          <div class="step">3</div>
+          <h3>You get a custom plan</h3>
+          <p>A detailed management plan built specifically for your property and hunting priorities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="preview" class="section alt">
+      <h2>Plan preview</h2>
+      <div class="grid two">
+        <article class="card tall">
+          <div class="mini-label">Executive summary</div>
+          <h3>What your land is best suited for</h3>
+          <p>
+            HuntAdvisor identifies the highest-leverage actions first: bedding, sanctuary, access, pressure, and food. The plan is sequenced by impact and budget.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Specific to your terrain</span>
+            <span class="pill">Budget-aware</span>
+            <span class="pill">Multi-year</span>
+          </div>
+        </article>
+        <article class="card tall">
+          <div class="mini-label">Year 1 priorities</div>
+          <h3>Immediate actions with the best ROI</h3>
+          <ul class="checklist">
+            <li>Create or improve bedding where security is lacking</li>
+            <li>Fix stand access before hanging more stands</li>
+            <li>Prioritize one or two food improvements, not ten</li>
+            <li>Match the work plan to your time and equipment</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="intake" class="section">
+      <div class="intake-wrap">
+        <div class="intake-header">
+          <div>
+            <div class="eyebrow">Starter intake</div>
+            <h2>Build your property profile</h2>
+            <p>This version is a live front-end demo. It collects your info and shows the user flow cleanly.</p>
+          </div>
+          <div class="status">Live website shell</div>
+        </div>
+
+        <form id="leadForm" class="form-grid">
+          <label>
+            <span>Property state / county</span>
+            <input type="text" name="location" placeholder="e.g. Holmes County, Ohio" required />
+          </label>
+          <label>
+            <span>Acreage</span>
+            <input type="text" name="acreage" placeholder="e.g. 120 acres" required />
+          </label>
+          <label>
+            <span>Primary goal</span>
+            <select name="goal" required>
+              <option value="">Select one</option>
+              <option>Trophy deer</option>
+              <option>Family hunting</option>
+              <option>Turkey management</option>
+              <option>Multi-species</option>
+            </select>
+          </label>
+          <label>
+            <span>Annual budget</span>
+            <select name="budget" required>
+              <option value="">Select one</option>
+              <option>Under $500</option>
+              <option>$500–$1,500</option>
+              <option>$1,500–$5,000</option>
+              <option>$5,000+</option>
+            </select>
+          </label>
+          <label class="full">
+            <span>Biggest frustration on this property</span>
+            <textarea name="frustration" placeholder="e.g. Deer only move at night. My access is bad. Food plots are not where they need to be."></textarea>
+          </label>
+          <label class="full upload-box">
+            <span>Upload a property map or screenshot</span>
+            <input id="mapFile" type="file" accept="image/*" />
+          </label>
+          <div class="full preview-row hidden" id="previewRow">
+            <img id="mapPreview" alt="Map preview" />
+          </div>
+          <div class="full actions-row">
+            <button type="submit" class="btn btn-primary">Save intake</button>
+            <button type="button" id="demoPlanBtn" class="btn btn-secondary">Preview plan flow</button>
+          </div>
+        </form>
+
+        <div id="successBox" class="success hidden">
+          Intake saved in your browser for this demo. The site is live and working. The Anthropic/PDF backend still needs to be connected next.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>HuntAdvisor</div>
+    <div>Built for hunters who want a real plan.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
